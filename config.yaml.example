@@ -1,0 +1,39 @@
+# 医嘱老嘱未停检测器 - 配置文件示例
+#
+# 复制此文件为 config.yaml 并根据实际情况修改
+
+# 时间窗口（天）
+time_window_days: 7
+
+# 告警阈值（触发告警的最小重叠医嘱数）
+alert_threshold: 1
+
+# 输出格式列表
+output_format:
+  - csv
+  - html
+
+# 日志级别: DEBUG, INFO, WARNING, ERROR, CRITICAL
+log_level: INFO
+
+# 日期格式
+date_format: "%Y-%m-%d %H:%M:%S"
+
+# 文件编码
+encoding: "utf-8"
+
+# HTML 报表配置
+html:
+  title: "医嘱老嘱未停告警报表"
+  theme: "light"  # light 或 dark
+
+# CSV 导出配置
+csv:
+  encoding: "utf-8-sig"  # Excel 兼容编码
+  include_header: true
+
+# 规则引擎配置
+rule:
+  check_time_overlap: true   # 检查时间重叠
+  check_status: true         # 检查医嘱状态
+  auto_fix: false           # 自动修复（暂不支持）
